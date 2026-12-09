@@ -78,6 +78,7 @@ export function pageFromPath(
   | "home"
   | "privacy"
   | "security"
+  | "booklet"
   | "about"
   | "finance"
   | "healthcare"
@@ -102,6 +103,7 @@ export function pageFromPath(
   if (path === "/healthcare-automation") return "healthcare";
   if (path === "/privacy") return "privacy";
   if (path === "/security") return "security";
+  if (path === "/booklet") return "booklet";
   if (path === "/about") return "about";
   return "home";
 }
@@ -122,5 +124,5 @@ export function socialImagePath(locale: Locale, pathname: string) {
  */
 export function isServerLocalizedPage(pathname: string) {
   const page = pageFromPath(pathname);
-  return page === "blog" || page === "post";
+  return page === "blog" || page === "post" || page === "booklet";
 }

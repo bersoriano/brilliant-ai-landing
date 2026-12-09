@@ -12,6 +12,7 @@ import Crm from "@/views/custom-crm/page";
 import Erp from "@/views/custom-erp/page";
 import Software from "@/views/custom-software/page";
 import Security from "@/views/security/page";
+import Booklet from "@/views/booklet/page";
 import About from "@/views/about/page";
 import Privacy from "@/views/privacy/page";
 import Blog from "@/views/blog/page";
@@ -44,6 +45,7 @@ export default async function Page({ params }: RouteProps) {
     case "/custom-erp": return <Erp />;
     case "/custom-software": return <Software />;
     case "/security": return <Security />;
+    case "/booklet": return <Booklet locale={locale} />;
     case "/about": return <About />;
     case "/privacy": return <Privacy />;
     case "/blog": return <Blog locale={locale} />;

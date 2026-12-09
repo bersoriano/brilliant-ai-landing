@@ -1,7 +1,7 @@
 import { localeFromPathname, stripLocalePrefix } from "./locale";
 import { getPosts } from "./posts.server";
 
-export const PAGE_PATHS = ["/", "/finance-automation", "/healthcare-automation", "/services", "/workflows", "/agents", "/custom-crm", "/custom-erp", "/custom-software", "/security", "/about", "/privacy", "/blog"];
+export const PAGE_PATHS = ["/", "/finance-automation", "/healthcare-automation", "/services", "/workflows", "/agents", "/custom-crm", "/custom-erp", "/custom-software", "/security", "/about", "/booklet", "/privacy", "/blog"];
 export type RouteProps = { params: Promise<{ path?: string[] }> };
 export function routeInfo(params: { path?: string[] }) {
   const path = `/${(params.path || []).join("/")}`;

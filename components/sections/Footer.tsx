@@ -47,6 +47,7 @@ export function Footer() {
               </a>
               <a href={localePath(locale, "/services")}>{t("Services")}</a>
               <a href={localePath(locale, "/custom-crm")}>{t("Custom CRM")}</a>
+              <a href={localePath(locale, "/booklet")}>{t("Owner’s guide")}</a>
               <a href={home("#how-it-works")}>{t("How it works")}</a>
               <a href={home(CALCULATOR_ANCHOR)}>{t("ROI calculator")}</a>
               <a href={home("#faq")}>{t("Common questions")}</a>

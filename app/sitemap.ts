@@ -16,6 +16,7 @@ const pages = [
   "/custom-software",
   "/security",
   "/about",
+  "/booklet",
   "/privacy",
   "/blog",
 ] as const;
