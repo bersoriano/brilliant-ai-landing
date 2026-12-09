@@ -72,6 +72,7 @@ export type PageKey =
   | "home"
   | "privacy"
   | "security"
+  | "booklet"
   | "about"
   | "finance"
   | "healthcare"
@@ -96,6 +97,7 @@ const TITLES: Record<PageKey, [en: string, es: string]> = {
     "Security and data handling | Brilliant AI",
     "Seguridad y manejo de datos | Brilliant AI",
   ],
+  booklet: ["An owner’s guide to Brilliant Blocks | Brilliant AI", "Guía de Brilliant Blocks para empresas | Brilliant AI"],
   about: ["About | Brilliant AI", "Quiénes somos | Brilliant AI"],
   finance: [
     "Finance Workflow Automation | Brilliant AI",
@@ -137,6 +139,7 @@ const DESCRIPTIONS: Record<PageKey, string> = {
   home: HOME_DESCRIPTION,
   privacy: PRIVACY_DESCRIPTION,
   security: SECURITY_DESCRIPTION,
+  booklet: "How Brilliant Blocks fit into your business apps, what the annual subscription covers, and how engineering hours and shared capabilities work.",
   about: ABOUT_DESCRIPTION,
   finance: FINANCE_DESCRIPTION,
   healthcare: HEALTHCARE_DESCRIPTION,
