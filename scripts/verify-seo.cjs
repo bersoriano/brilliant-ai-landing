@@ -20,7 +20,7 @@ const published = fs.readdirSync("content/posts", { withFileTypes: true })
     const raw = fs.readFileSync(`content/posts/${entry.name}/en.mdx`, "utf8");
     return { slug: entry.name, ...parse(raw.match(/^---\n([\s\S]*?)\n---/)[1]) };
   }).filter((post) => !post.draft);
-const staticPaths = ["", "/finance-automation", "/healthcare-automation", "/services", "/workflows", "/agents", "/custom-crm", "/custom-erp", "/custom-software", "/security", "/about", "/privacy", "/blog"];
+const staticPaths = ["", "/finance-automation", "/healthcare-automation", "/services", "/workflows", "/agents", "/custom-crm", "/custom-erp", "/custom-software", "/security", "/about", "/booklet", "/privacy", "/blog"];
 const paths = ["", "/es"].flatMap((prefix) => [
   ...staticPaths.map((path) => `${prefix}${path}` || "/"),
   ...published.map((post) => `${prefix}/blog/${post.slug}`),
