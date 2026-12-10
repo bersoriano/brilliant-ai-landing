@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/locale";
 import Cover from "./chapters/Cover";
 import WhyBrilliant from "./chapters/WhyBrilliant";
@@ -37,6 +37,29 @@ export function BookletReader({ locale }: { locale: Locale }) {
   const name = (i: number) => chapters[i].name[spanish ? 1 : 0];
   const jump = (i: number) => "#chapter-" + (i + 1);
   const number = (i: number) => String(i + 1).padStart(2, "0");
+
+  useLayoutEffect(() => {
+    const stage = main.current;
+    const page = stage?.querySelector<HTMLElement>(".chapter:not([hidden])");
+    if (!stage || !page || typeof ResizeObserver === "undefined") return;
+
+    stage.dataset.fit = "true";
+    function fitChapter() {
+      if (!stage || !page || !page.offsetHeight) return;
+      // Transforms leave these layout dimensions intact when the scale changes.
+      const scale = Math.min(1, stage.clientWidth / page.scrollWidth, stage.clientHeight / page.scrollHeight);
+      page.style.setProperty("--chapter-scale", String(scale));
+    }
+    fitChapter();
+    const observer = new ResizeObserver(fitChapter);
+    observer.observe(stage);
+    observer.observe(page);
+    return () => {
+      observer.disconnect();
+      delete stage.dataset.fit;
+      page.style.removeProperty("--chapter-scale");
+    };
+  }, [chapter]);
 
   useEffect(() => {
     const readChapter = () => {

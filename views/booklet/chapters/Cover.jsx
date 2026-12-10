@@ -97,7 +97,7 @@ export default function Cover({ t }) {
             gap: "20px",
           }}
         >
-          <div style={{ width: "100%", maxWidth: "440px" }}>
+          <div className="booklet-illustration" style={{ width: "100%", maxWidth: "440px" }}>
             <svg
               viewBox={"-180 -140.0 360 344.0"}
               aria-hidden={"true"}
