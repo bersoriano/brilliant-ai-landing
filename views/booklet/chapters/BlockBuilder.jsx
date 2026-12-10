@@ -135,7 +135,7 @@ export default function BlockBuilder({ t }) {
             {"1 BB"}
           </span>
           <div style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ width: "100%", maxWidth: "460px" }}>
+            <div className="booklet-illustration" style={{ width: "100%", maxWidth: "460px" }}>
               <svg
                 viewBox={"-122 -260.6 476 422.6"}
                 role={"img"}

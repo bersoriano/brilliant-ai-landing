@@ -161,6 +161,53 @@
 #sales-booklet .chapter[hidden] {
   display: none;
 }
+@media screen and (min-width: 1024px) {
+  #sales-booklet:has(main[data-fit]) {
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  #sales-booklet .booklet-header,
+  #sales-booklet .booklet-footer {
+    flex-wrap: nowrap;
+    padding-block: clamp(4px, 0.8vh, 12px);
+  }
+  #sales-booklet main[data-fit] {
+    position: relative;
+    overflow: clip;
+  }
+  #sales-booklet main[data-fit] .chapter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(1280px, 100%, 1640px);
+    transform: translate(-50%, -50%) scale(var(--chapter-scale, 1));
+  }
+  #sales-booklet .chapter-body {
+    max-width: none !important;
+    padding: clamp(12px, 2vh, 28px) 32px !important;
+    gap: clamp(14px, 2vh, 28px) !important;
+  }
+  #sales-booklet .chapter-body > div:first-child:has(> h1) {
+    display: grid !important;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 32px !important;
+    max-width: none !important;
+  }
+  #sales-booklet .chapter-body h1 {
+    font-size: clamp(36px, 4.8vh, 58px) !important;
+  }
+  #sales-booklet .chapter-body article {
+    padding: clamp(14px, 2vh, 28px) !important;
+  }
+  #sales-booklet .chapter-body [role="tabpanel"] {
+    min-height: auto !important;
+  }
+  #sales-booklet .chapter-body .booklet-illustration {
+    max-width: min(100%, 32vh) !important;
+  }
+}
 @media (max-width: 740px) {
   #sales-booklet .chapter-nav {
     flex-basis: 100%;
